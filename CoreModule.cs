@@ -5,6 +5,7 @@ namespace THE_CORE
     public class CoreModule
     {
         public const string ModuleName = "The CORE v1.0";
+        public SectionCoords Position { get; set; }
 
         public void BootUp(string[] codes)
         {
@@ -16,7 +17,14 @@ namespace THE_CORE
                 {
                     throw new CriticalSystemException("--- CRITICAL ERROR: ACCESS DENIED! ---");
                 }
+            }
 
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine($"--- CORE LOCATION: {Position.ToString()} ---");
+            Console.ResetColor();
+
+            foreach (string code in codes)
+            {
                 Console.WriteLine($"--- Code [{code}] - OK ---");
             }
 

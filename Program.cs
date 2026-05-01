@@ -4,6 +4,14 @@
     {
         static void Main()
         {
+            RunSystem();
+           
+            Console.WriteLine("\n--- SYSTEM CLOSING ---");
+            Console.ReadKey();
+        }
+
+        private static void RunSystem()
+        {
             CoreModule module = new CoreModule();
 
             Console.WriteLine("--- ENTER ACCESS CODES BELOW ---");
@@ -11,23 +19,38 @@
 
             try
             {
-                Console.WriteLine("Step 1: Cleaning codes...");
-                string[] cleanCodes = SecurityScanner.CleanAccessCodes(inputData);
-
-                Console.WriteLine("Step 2: Core activation...");
+                string[] cleanCodes = PerformSecurityScan(inputData);
+                module.Position = AssembleEnergyBlock();
+                Console.WriteLine("Step 3: Core activation...");
                 module.BootUp(cleanCodes);
             }
-            catch (CriticalSystemException ex)
+            catch(CriticalSystemException e)
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"--- ATTENTION! {ex.Message}");
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("--- SYSTEM IS IN A SAFE MODE --- ");
-                Console.ResetColor();
+                ShowSystemAlarm(e.Message);
             }
+        }
 
-            Console.WriteLine("\n--- SYSTEM CLOSING ---");
-            Console.ReadKey();
+        private static string[] PerformSecurityScan(string data)
+        {
+            Console.WriteLine("Step 1: Cleaning codes...");
+            return SecurityScanner.CleanAccessCodes(data);
+        }
+
+        private static SectionCoords AssembleEnergyBlock()
+        {
+            Console.WriteLine("Step 2: Connecting station sections...");
+            SectionCoords aSection = new SectionCoords(10, 20, 0);
+            SectionCoords bSection = new SectionCoords(4, 67, 52);
+            return aSection + bSection;
+        }
+
+        private static void ShowSystemAlarm(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"--- ATTENTION! {message}");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("--- SYSTEM IS IN A SAFE MODE --- ");
+            Console.ResetColor();
         }
     }
 }
