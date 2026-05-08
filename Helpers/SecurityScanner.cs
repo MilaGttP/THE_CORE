@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace THE_CORE
+namespace THE_CORE.Helpers
 {
     public static class SecurityScanner
     {

@@ -1,6 +1,7 @@
 ﻿using System;
+using THE_CORE.Models;
 
-namespace THE_CORE
+namespace THE_CORE.Controllers
 {
     public class CoreModule
     {
@@ -15,7 +16,7 @@ namespace THE_CORE
             {
                 if (code == "ERROR" || string.IsNullOrEmpty(code))
                 {
-                    throw new CriticalSystemException("--- CRITICAL ERROR: ACCESS DENIED! ---");
+                    throw new Exceptions.CriticalSystemException("--- CRITICAL ERROR: ACCESS DENIED! ---");
                 }
             }
 

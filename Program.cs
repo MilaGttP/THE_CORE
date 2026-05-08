@@ -1,4 +1,9 @@
-﻿namespace THE_CORE
+﻿using THE_CORE.Controllers;
+using THE_CORE.Exceptions;
+using THE_CORE.Helpers;
+using THE_CORE.Models;
+
+namespace THE_CORE
 {
     class Program
     {

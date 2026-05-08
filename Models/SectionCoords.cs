@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace THE_CORE
+namespace THE_CORE.Models
 {
     public struct SectionCoords
     {
@@ -10,9 +10,9 @@ namespace THE_CORE
 
         public SectionCoords(int x, int y, int z)
         {
-            this.X = x;
-            this.Y = y;
-            this.Z = z;
+            X = x;
+            Y = y;
+            Z = z;
         }
 
         // TO DO: indexer
