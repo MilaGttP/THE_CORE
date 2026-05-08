@@ -28,6 +28,8 @@ namespace THE_CORE
                 module.Position = AssembleEnergyBlock();
                 Console.WriteLine("Step 3: Core activation...");
                 module.BootUp(cleanCodes);
+                Console.WriteLine("Step 4: Drones initializing...");
+                module.InitializeDrones();
             }
             catch(CriticalSystemException e)
             {

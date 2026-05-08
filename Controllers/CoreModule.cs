@@ -1,5 +1,7 @@
 ﻿using System;
+using THE_CORE.Interfaces.Drones;
 using THE_CORE.Models;
+using THE_CORE.Models.Drones;
 
 namespace THE_CORE.Controllers
 {
@@ -30,6 +32,24 @@ namespace THE_CORE.Controllers
             }
 
             Console.WriteLine("--- CORE ACTIVATED SUCCESSFULLY! --- ");
+        }
+        public void InitializeDrones()
+        {
+            Drone[] droneSquad =
+            {
+                new ScoutDrone(),
+                new FixerDrone()
+            };
+
+            Console.WriteLine("\n--- INITIALIZING DRONES ---");
+            foreach (var drone in droneSquad)
+            {
+                drone.ShowStatus();
+                drone.PerformTask();
+
+                if (drone is IFlyable) Console.WriteLine("Drone can fly!");
+                if (drone is IRepairable) Console.WriteLine("Drone can fix!");
+            }
         }
     }
 }
