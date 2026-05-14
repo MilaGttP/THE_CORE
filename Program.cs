@@ -2,6 +2,7 @@
 using THE_CORE.Exceptions;
 using THE_CORE.Helpers;
 using THE_CORE.Models;
+using THE_CORE.Events;
 
 namespace THE_CORE
 {
@@ -30,6 +31,8 @@ namespace THE_CORE
                 module.BootUp(cleanCodes);
                 Console.WriteLine("Step 4: Drones initializing...");
                 module.InitializeDrones();
+                Console.WriteLine("\n --- SECURITY SYSTEM TEST ---");
+                AlarmSystem.TriggerAlert("Test alert");
             }
             catch(CriticalSystemException e)
             {

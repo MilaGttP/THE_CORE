@@ -1,4 +1,5 @@
 ﻿using System;
+using THE_CORE.Events;
 
 namespace THE_CORE.Models.Drones
 {
@@ -23,6 +24,14 @@ namespace THE_CORE.Models.Drones
         protected Drone(string model)
         {
             Model = model;
+            AlarmSystem.OnAlert += SecureDrone;
+        }
+
+        private void SecureDrone(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"[DRONE {Model}] is blocked. Reason: {message}");
+            Console.ResetColor();
         }
 
         public void ShowStatus()
