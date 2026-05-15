@@ -2,7 +2,10 @@
 using THE_CORE.Exceptions;
 using THE_CORE.Helpers;
 using THE_CORE.Models;
+using THE_CORE.Models.StorageTypes;
+using THE_CORE.Models.Drones;
 using THE_CORE.Events;
+using System.Collections;
 
 namespace THE_CORE
 {
@@ -11,7 +14,7 @@ namespace THE_CORE
         static void Main()
         {
             RunSystem();
-           
+
             Console.WriteLine("\n--- SYSTEM CLOSING ---");
             Console.ReadKey();
         }
@@ -33,8 +36,10 @@ namespace THE_CORE
                 module.InitializeDrones();
                 Console.WriteLine("\n --- SECURITY SYSTEM TEST ---");
                 AlarmSystem.TriggerAlert("Test alert");
+                Console.WriteLine("Step 5: Storage initialization...");
+                Storage();
             }
-            catch(CriticalSystemException e)
+            catch (CriticalSystemException e)
             {
                 ShowSystemAlarm(e.Message);
             }
@@ -61,6 +66,23 @@ namespace THE_CORE
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("--- SYSTEM IS IN A SAFE MODE --- ");
             Console.ResetColor();
+        }
+
+        private static void Storage()
+        {
+            Storage<Fuel> fuelTank = new("Fuel Tank");
+            Storage<Part> storageParts = new("Parts Storage");
+            Storage<Drone> storageDrones = new("Drones Storage");
+
+            fuelTank.AddItem(new());
+            storageParts.AddItem(new());
+            storageDrones.AddItem(new FixerDrone());
+            storageDrones.AddItem(new ScoutDrone());
+
+            Console.WriteLine("\n--- STORAGE STATUS ---");
+            fuelTank.ShowInventory();
+            storageParts.ShowInventory();
+            storageDrones.ShowInventory();
         }
     }
 }
