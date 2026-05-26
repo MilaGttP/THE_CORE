@@ -6,7 +6,9 @@ using THE_CORE.Models.StorageTypes;
 using THE_CORE.Models.Drones;
 using THE_CORE.Events;
 using System.Collections;
-
+using static System.Console;
+using System.IO;
+using System.Text;
 namespace THE_CORE
 {
     class Program
@@ -42,6 +44,17 @@ namespace THE_CORE
             catch (CriticalSystemException e)
             {
                 ShowSystemAlarm(e.Message);
+                string logPath = "system_logs.txt";
+                string logMessage =
+                    $"[{DateTime.Now}] " +
+                    $"TYPE: {e.GetType().Name} | " +
+                    $"MESSAGE: {e.Message}\n";
+                byte[] logBytes = Encoding.UTF8.GetBytes(logMessage);
+                using (FileStream fs = new FileStream(logPath, FileMode.Append, FileAccess.Write))
+                {
+                    fs.Write(logBytes, 0, logBytes.Length);
+                }
+                WriteLine("Error detected. System logs updated.");
             }
         }
 
@@ -79,10 +92,21 @@ namespace THE_CORE
             storageDrones.AddItem(new FixerDrone());
             storageDrones.AddItem(new ScoutDrone());
 
-            Console.WriteLine("\n--- STORAGE STATUS ---");
+            Console.WriteLine("\nSTORAGE STATUS");
             fuelTank.ShowInventory();
             storageParts.ShowInventory();
             storageDrones.ShowInventory();
+
+            Console.WriteLine("\nGC MEMORY CLEANUP");
+            WriteLine("Clearing storage references...");
+            fuelTank = null;
+            storageParts = null;
+            storageDrones = null;
+
+            Console.WriteLine("GC COLLECT");
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            Console.WriteLine("MEMORY CLEANED SUCCESSFULLY");
         }
     }
 }
